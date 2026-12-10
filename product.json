@@ -1,0 +1,51 @@
+{
+  "name": "LocalSeoScan",
+  "shortName": "LocalSeoScan",
+  "tagline": "Local SEO on-page audit from pasted HTML",
+  "description": "Paste a target page URL and its HTML, run on-page checks in your browser (title, meta description, headings, image alt, canonical, structured data), get AI improvement priorities with your own key, and export a client-ready audit report. No servers, no accounts, no telemetry.",
+  "theme": "#0891b2",
+  "category": "Productivity",
+  "price": "20",
+  "currency": "USD",
+  "platforms": ["PWA", "Microsoft Store"],
+  "iconShape": "seo",
+  "free": { "text": "3 audits per month", "aiLimit": "up to 20 AI generations per month" },
+  "pro": { "text": "Everything in Free, no monthly limits", "price": "$20 once" },
+  "features": [
+    "Paste a target page URL and its HTML — checks run in your browser, no crawler",
+    "On-page checks: title, meta description, headings, image alt text, canonical, structured data",
+    "AI improvement priorities from your own key (per fix: what, why, effort)",
+    "Client-ready audit report (Markdown export)",
+    "Local audit history (IndexedDB)",
+    "Scope note: on-page layer, not a full-site crawl"
+  ],
+  "facts": [
+    { "label": "Storage", "value": "Local by default (IndexedDB)" },
+    { "label": "AI", "value": "Bring-your-own-key Gemini — we are not in the middle" },
+    { "label": "Export", "value": "Markdown audit report" },
+    { "label": "Price", "value": "$20 one-time (Pro); Free tier with soft monthly limits" },
+    { "label": "Privacy", "value": "No servers, no accounts, no telemetry" }
+  ],
+  "comparison": {
+    "title": "LocalSeoScan vs desktop SEO crawlers",
+    "headers": ["LocalSeoScan", "Desktop SEO crawler"],
+    "rows": [
+      ["$20 once", "$79–219 one-time (typical)"],
+      ["Runs in the browser on pasted HTML", "Desktop install, deep crawl"]
+    ]
+  },
+  "faq": [
+    { "q": "Does it crawl my site?", "a": "No. v1 audits the HTML you paste, in your browser. It does not run a crawler or fetch pages for you." },
+    { "q": "Where is my audit stored?", "a": "On your device in IndexedDB. Nothing is uploaded to us; AI sends only the current audit summary from your browser to your provider." },
+    { "q": "Does it use AI?", "a": "Optionally — improvement priorities with your own Gemini key. Requests go directly from your browser to Google; we are not in the middle." },
+    { "q": "What does Pro cost?", "a": "$20 one-time, no subscription." }
+  ],
+  "differentiator": "One-time price + browser-side on-page audit with a client-readable report and BYOK AI priorities, without a desktop install or a per-page crawl cost.",
+  "keywords": ["local seo", "seo audit", "on-page", "meta description", "title tag", "schema", "structured data", "smb", "seo checklist", "local", "privacy"],
+  "jsonldType": "SoftwareApplication",
+  "social": "LocalSeoScan: local SEO on-page audit from pasted HTML, $20 once, local-first.",
+  "ai": "Google Gemini (bring your own key)",
+  "crossLinks": [
+    { "name": "PropKit (sales proposals)", "url": "", "note": "link added at release" }
+  ]
+}
