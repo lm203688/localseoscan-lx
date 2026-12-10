@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Paste a target page URL and its HTML, run on-page checks in your browser (title, meta description, headings, image alt, canonical, structured data), get AI improvement priorities with your own key, and export a client-ready audit report. No servers, no accounts, no telemetry." />
+  <title>LocalSeoScan — Local SEO on-page audit from pasted HTML</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon-192.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.svg" />
+  <meta name="theme-color" content="#0891b2" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/themes.css" />
+</head>
+<body data-theme="light">
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon-44.svg" alt="" width="28" height="28" />
+      <div>
+        <h1>LocalSeoScan</h1>
+        <p class="tagline">Local SEO on-page audit from pasted HTML</p>
+      </div>
+    </div>
+    <nav id="nav"></nav>
+  </header>
+
+  <main id="module-mount"></main>
+
+  <footer>
+    <p class="muted">LocalSeoScan — Local SEO on-page audit from pasted HTML. All data stays on your device.</p>
+  </footer>
+
+  <script>window.PRODUCT_CONFIG = {
+  "name": "LocalSeoScan",
+  "modules": [
+    "db",
+    "stats",
+    "csv-export",
+    "gemini-extract",
+    "settings",
+    "limit",
+    "localseoscan"
+  ],
+  "primaryTab": "localseoscan",
+  "modulesCfg": {
+    "db": {
+      "name": "localseoscan",
+      "version": 1,
+      "stores": [
+        {
+          "name": "audits",
+          "keyPath": "id",
+          "autoIncrement": true,
+          "indexes": [
+            {
+              "name": "url",
+              "keyPath": "url"
+            },
+            {
+              "name": "updatedAt",
+              "keyPath": "updatedAt"
+            }
+          ]
+        }
+      ]
+    },
+    "stats": {
+      "source": "audits",
+      "metrics": [
+        {
+          "key": "count",
+          "label": "Audits",
+          "op": "count"
+        },
+        {
+          "key": "avgScore",
+          "label": "Avg score",
+          "op": "avg",
+          "field": "score"
+        }
+      ],
+      "table": {
+        "title": "By status",
+        "columns": [
+          "Status",
+          "Audits",
+          "Avg score"
+        ],
+        "rows": "cat",
+        "groupBy": "status",
+        "sumField": "score"
+      }
+    },
+    "csv-export": {
+      "columns": [
+        "url",
+        "title",
+        "score",
+        "passCount",
+        "warnCount",
+        "failCount",
+        "status",
+        "updatedAt"
+      ],
+      "source": "audits",
+      "fileName": "localseoscan-audits.csv",
+      "jsonFileName": "localseoscan-audits.json"
+    },
+    "settings": {
+      "storageKey": "localseoscan_ai_key",
+      "providers": [
+        {
+          "id": "gemini",
+          "label": "Gemini",
+          "supported": true
+        },
+        {
+          "id": "openai",
+          "label": "OpenAI",
+          "supported": false
+        },
+        {
+          "id": "anthropic",
+          "label": "Anthropic",
+          "supported": false
+        }
+      ]
+    },
+    "limit": {
+      "prefix": "localseoscan_ai_",
+      "max": 20
+    }
+  },
+  "ai": {
+    "prompt": "You are a local SEO auditor. Given an on-page audit summary, produce a prioritized fix list. Respond with JSON only: {\"fixes\":[{\"priority\":\"high\",\"what\":\"Write a unique title tag\",\"why\":\"...\",\"effort\":\"10 min\"}]}. JSON only.",
+    "required": [
+      "fixes"
+    ],
+    "mock": {
+      "fixes": [
+        {
+          "priority": "high",
+          "what": "Write a unique title tag under 60 characters",
+          "why": "Multiple pages share a generic title",
+          "effort": "10 min"
+        },
+        {
+          "priority": "medium",
+          "what": "Add alt text to images",
+          "why": "2 images missing descriptive alt text",
+          "effort": "15 min"
+        }
+      ]
+    }
+  },
+  "about": {
+    "name": "LocalSeoScan",
+    "body": "<p>LocalSeoScan is a local-first on-page SEO audit tool for small businesses and local SEO freelancers. Paste a target page URL and its HTML, run on-page checks in your browser, get AI improvement priorities with your own key, and export a client-ready audit report. No servers, no accounts, no telemetry — audits stay on your device.</p><h3>AI</h3><p>Improvement priorities use a bring-your-own-key model: requests go directly from your browser to Gemini. We are not in the middle, we do not store your key, and your key is held only for the session.</p><h3>Limits</h3><p>Free plan allows 3 audits per month and 20 AI generations per month (soft limit). Pro removes the limits.</p><h3>Scope</h3><p>v1 audits the on-page layer from pasted HTML. It does not crawl sites or fetch pages for you.</p>"
+  },
+  "vendorFsrs": false
+};</script>
+  <script type="module" src="js/boot.js"></script>
+</body>
+</html>
