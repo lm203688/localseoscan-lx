@@ -135,7 +135,7 @@ export function makeLocalSeoScan(config, ctx) {
 
   async function saveAudit(audit) {
     if (Number(auditLimit.remaining()) <= 0) {
-      return { ok: false, error: 'Audit limit reached for this month (up to ' + auditLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'Audit limit reached for this month (up to ' + auditLimit.max + '). Pro removes the limit.' };
     }
     const row = {
       url: audit.url,
@@ -160,7 +160,7 @@ export function makeLocalSeoScan(config, ctx) {
   async function suggestFixes(audit, opts) {
     opts = opts || {};
     if (!ctx.pro.isPro() && !aiLimit.canUse()) {
-      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit \u2014 coming soon.' };
+      return { ok: false, error: 'AI limit reached for this month (up to ' + aiLimit.max + '). Pro removes the limit.' };
     }
     const summary = 'Page: ' + (audit.url || '') + '\nScore: ' + audit.score + '/100\n' +
       audit.checks.map((c) => '- ' + c.label + ': ' + c.status + ' (' + c.detail + ')').join('\n');
@@ -187,7 +187,7 @@ export function makeLocalSeoScan(config, ctx) {
       '<div class="panel narrow">' +
         '<h2>Local SEO audit</h2>' +
         '<div class="row between"><p class="muted small" data-x="limits"></p>' +
-        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($20) \u2014 coming soon</button></div>' +
+        '<button class="ghost" data-x="upgrade">Upgrade to Pro ($20)</button></div>' +
       '</div>' +
       '<div class="panel narrow add-form">' +
         '<h3>New audit</h3>' +
